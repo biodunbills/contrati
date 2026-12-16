@@ -196,8 +196,10 @@ body.postid-748 .elementor-400 .elementor-element.elementor-element-2dbb001f:not
 }
 .contrati-team-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 .contrati-team-card {
   display: flex;
@@ -580,8 +582,14 @@ body.postid-748 .elementor-400 .elementor-element.elementor-element-2dbb001f:not
 }
 .elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__thumbnail__link {
   margin-bottom: 0 !important;
+  padding: 12px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ececec;
   overflow: hidden;
   position: relative;
+}
+.elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__thumbnail {
+  border: 1px solid #d9d9d9;
 }
 .elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__thumbnail__link::after {
   content: "";
@@ -745,5 +753,202 @@ body.postid-748 .elementor-400 .elementor-element.elementor-element-2dbb001f:not
   .ct-testimonial-quote {
     font-size: 15px;
     margin-bottom: 20px;
+  }
+}
+
+/* Sitewide Typography Scale-Up */
+.elementor-kit-5 {
+  --e-global-typography-primary-font-size: 44px;
+  --e-global-typography-secondary-font-size: 22px;
+  --e-global-typography-text-font-size: 19px;
+  --e-global-typography-text-font-weight: 300;
+  --e-global-typography-accent-font-size: 15px;
+}
+body {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.elementor-widget-text-editor {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.elementor-7 .elementor-element.elementor-element-928ab6c .elementor-heading-title {
+  font-size: 14px;
+}
+.elementor-7 .elementor-element.elementor-element-88bb5d0 .elementor-heading-title,
+.elementor-7 .elementor-element.elementor-element-3e68480 .elementor-heading-title,
+.elementor-7 .elementor-element.elementor-element-b93a7ed .elementor-heading-title {
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.65;
+}
+.elementor-7 .elementor-element.elementor-element-2539b1e .elementor-post__title,
+.elementor-7 .elementor-element.elementor-element-2539b1e .elementor-post__title a {
+  font-size: 20px;
+}
+.elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__title,
+.elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__title a {
+  font-size: 22px;
+}
+.elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__excerpt p {
+  font-size: 16px;
+}
+.elementor-7 .elementor-element.elementor-element-0358ced .contrati-tab-btn {
+  font-size: 14px;
+}
+.elementor-button {
+  font-size: 14px;
+}
+.contrati-team-subtitle {
+  font-size: 19px;
+}
+.contrati-team-name {
+  font-size: 22px;
+}
+.contrati-team-role {
+  font-size: 13px;
+}
+.contrati-team-bio {
+  font-size: 16px;
+}
+.elementor-53 .elementor-element.elementor-element-fd40630 .elementor-icon-list-item > .elementor-icon-list-text,
+.elementor-53 .elementor-element.elementor-element-fd40630 .elementor-icon-list-item > a,
+.elementor-53 .elementor-element.elementor-element-42771e8 .elementor-icon-list-item > .elementor-icon-list-text,
+.elementor-53 .elementor-element.elementor-element-42771e8 .elementor-icon-list-item > a,
+.elementor-53 .elementor-element.elementor-element-80fd428 .elementor-icon-list-item > .elementor-icon-list-text,
+.elementor-53 .elementor-element.elementor-element-80fd428 .elementor-icon-list-item > a {
+  font-size: 16px;
+  font-weight: 300;
+}
+.elementor-53 .elementor-element.elementor-element-076a047 .elementor-heading-title {
+  font-size: 15px;
+  font-weight: 300;
+}
+@media (max-width: 767px) {
+  body,
+  .elementor-widget-text-editor {
+    font-size: 17px;
+  }
+  .elementor-7 .elementor-element.elementor-element-88bb5d0 .elementor-heading-title,
+  .elementor-7 .elementor-element.elementor-element-3e68480 .elementor-heading-title,
+  .elementor-7 .elementor-element.elementor-element-b93a7ed .elementor-heading-title {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .elementor-7 .elementor-element.elementor-element-0358ced .elementor-post__excerpt p,
+  .contrati-team-bio {
+    font-size: 15px;
+  }
+}
+
+/* Global Responsive Fit & Header Overflow Fix */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.elementor-23 .elementor-element.elementor-element-c6a7617 {
+  --content-width: 1280px;
+  --padding-left: 24px;
+  --padding-right: 24px;
+}
+.elementor-23 .elementor-element.elementor-element-c0ff447 > .elementor-widget-container {
+  padding: 0 !important;
+}
+@media (min-width: 1025px) {
+  .elementor-23 .elementor-element.elementor-element-c0ff447 .elementor-nav-menu--main {
+    display: flex;
+    justify-content: center;
+  }
+  .elementor-23 .elementor-element.elementor-element-c0ff447 .elementor-nav-menu {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 1024px) {
+  .elementor-23 .elementor-element.elementor-element-c0ff447 .elementor-nav-menu--main {
+    display: none !important;
+  }
+  .elementor-23 .elementor-element.elementor-element-c0ff447 .elementor-menu-toggle {
+    display: flex !important;
+  }
+}
+@media (max-width: 1200px) and (min-width: 1025px) {
+  .elementor-23 .elementor-element.elementor-element-c0ff447 .elementor-nav-menu .elementor-item {
+    font-size: 16px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .elementor-23 .elementor-element.elementor-element-24c15e8 .elementor-button {
+    padding: 14px 26px;
+    font-size: 13px;
+  }
+}
+
+/* Landing Page Team Section Light Grey Full-Width Background */
+.elementor-7 .elementor-element.elementor-element-d564940 {
+  --margin-bottom: 60px;
+}
+body.home .contrati-team-section {
+  width: 100%;
+  background-color: #f5f5f5;
+  padding-top: 70px;
+  padding-bottom: 80px;
+}
+body.home .contrati-team-header {
+  margin-bottom: 44px;
+}
+
+/* Sitewide Varied Scroll-Reveal Effects */
+.ct-reveal-ready [data-ct-reveal] {
+  opacity: 0;
+  transition-property: opacity, transform, filter, clip-path;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--ct-delay, 0ms);
+  will-change: opacity, transform;
+}
+.ct-reveal-ready [data-ct-reveal="fade"] {
+  transition-duration: 0.7s;
+}
+.ct-reveal-ready [data-ct-reveal="fade-up"] {
+  transform: translateY(32px);
+}
+.ct-reveal-ready [data-ct-reveal="slide-left"] {
+  transform: translateX(-36px);
+}
+.ct-reveal-ready [data-ct-reveal="slide-right"] {
+  transform: translateX(36px);
+}
+.ct-reveal-ready [data-ct-reveal="blur-up"] {
+  transform: translateY(24px);
+  filter: blur(8px);
+}
+.ct-reveal-ready [data-ct-reveal="clip-up"] {
+  clip-path: inset(12% 0 0 0);
+  transform: scale(1.04) translateY(20px);
+  transition-duration: 0.95s;
+}
+.ct-reveal-ready [data-ct-reveal="stagger-card"] {
+  transform: translateY(36px) scale(0.97);
+}
+.ct-reveal-ready [data-ct-reveal="stagger-up"] {
+  transform: translateY(28px);
+}
+.ct-reveal-ready [data-ct-reveal="zoom-in"] {
+  transform: scale(0.94) translateY(24px);
+}
+.ct-reveal-ready [data-ct-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-reveal-ready [data-ct-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
   }
 }

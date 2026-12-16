@@ -248,6 +248,113 @@
     }
   }
 
+  function initScrollEffects() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    var targets = [];
+    function mark(el, effect, delayMs) {
+      if (!el || el.hasAttribute("data-ct-reveal")) {
+        return;
+      }
+      if (el.closest("header") || el.closest(".elementor-element-ceedf8e") || el.closest(".elementor-element-f86fefa")) {
+        return;
+      }
+      el.setAttribute("data-ct-reveal", effect);
+      if (delayMs) {
+        el.style.setProperty("--ct-delay", delayMs + "ms");
+      }
+      targets.push(el);
+    }
+
+    // 1. About split image & text
+    mark(document.querySelector(".elementor-element-6f39476"), "clip-up", 0);
+    mark(document.querySelector(".elementor-element-7f8e7b3"), "slide-right", 120);
+
+    // 2. Team section heading + staggered cards
+    var teamHeaders = document.querySelectorAll(".contrati-team-header");
+    for (var i = 0; i < teamHeaders.length; i++) {
+      mark(teamHeaders[i], "blur-up", 0);
+    }
+    var teamCards = document.querySelectorAll(".contrati-team-card");
+    for (var i = 0; i < teamCards.length; i++) {
+      mark(teamCards[i], "stagger-card", (i % 4) * 110);
+    }
+
+    // 3. Services / What we offer header + cards
+    mark(document.querySelector(".elementor-element-83680e0"), "slide-left", 0);
+    var serviceCards = document.querySelectorAll(".elementor-element-2539b1e .elementor-post");
+    for (var i = 0; i < serviceCards.length; i++) {
+      mark(serviceCards[i], "stagger-card", (i % 4) * 90);
+    }
+
+    // 4. Projects tabs, cards & gallery images
+    mark(document.querySelector(".contrati-tabs-nav"), "fade-up", 0);
+    var projectCards = document.querySelectorAll(".elementor-element-0358ced .elementor-post, .elementor-widget-posts:not(.elementor-element-2539b1e):not(.elementor-element-0358ced) .elementor-post");
+    for (var i = 0; i < projectCards.length; i++) {
+      mark(projectCards[i], "zoom-in", (i % 4) * 90);
+    }
+    mark(document.querySelector(".elementor-element-3df0de5"), "fade-up", 100);
+
+    // 5. Testimonials heading + staggered items
+    mark(document.querySelector(".ct-testimonials-eyebrow"), "fade-up", 0);
+    mark(document.querySelector(".ct-testimonials-heading"), "blur-up", 80);
+    var testItems = document.querySelectorAll(".ct-testimonial-item");
+    for (var i = 0; i < testItems.length; i++) {
+      mark(testItems[i], "stagger-up", (i % 4) * 100);
+    }
+
+    // 6. CTA band & general subpage parent sections / portfolio images
+    mark(document.querySelector(".elementor-element-41393b2"), "fade-up", 0);
+    var subSections = document.querySelectorAll(".elementor:not(.elementor-location-header):not(.elementor-location-footer) > .e-con.e-parent:not(.elementor-element-ceedf8e):not(.elementor-element-7d7b989):not(.elementor-element-d564940):not(.elementor-element-83680e0):not(.elementor-element-df02a04):not(.elementor-element-019d8cc):not(.elementor-element-586ab0f):not(.elementor-element-41393b2)");
+    for (var i = 0; i < subSections.length; i++) {
+      mark(subSections[i], i % 2 === 0 ? "fade-up" : "blur-up", 0);
+    }
+    var galleryImgs = document.querySelectorAll(".wp-block-image, .wp-block-gallery .wp-block-image");
+    for (var i = 0; i < galleryImgs.length; i++) {
+      mark(galleryImgs[i], "zoom-in", (i % 3) * 80);
+    }
+
+    // 7. Footer
+    mark(document.querySelector("footer.elementor-location-footer"), "fade", 0);
+
+    if (!targets.length) {
+      return;
+    }
+
+    document.documentElement.classList.add("ct-reveal-ready");
+
+    if (!("IntersectionObserver" in window)) {
+      for (var i = 0; i < targets.length; i++) {
+        targets[i].classList.add("is-revealed");
+      }
+      return;
+    }
+
+    var vh = window.innerHeight || 800;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add("is-revealed");
+            observer.unobserve(entries[j].target);
+          }
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+    );
+
+    for (var i = 0; i < targets.length; i++) {
+      var rect = targets[i].getBoundingClientRect();
+      if (rect.top < vh * 0.94) {
+        targets[i].classList.add("is-revealed");
+      } else {
+        observer.observe(targets[i]);
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initStaticI18n();
     lazyloadRunObserver();
@@ -255,6 +362,7 @@
     initProjectTabs();
     initCopyrightYear();
     initHeroSlideEffects();
+    initScrollEffects();
   });
   document.addEventListener("elementor/lazyload/observe", lazyloadRunObserver);
 
