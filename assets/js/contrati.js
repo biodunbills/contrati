@@ -305,9 +305,19 @@
       mark(testItems[i], "stagger-up", (i % 4) * 100);
     }
 
-    // 6. CTA band & general subpage parent sections / portfolio images
+    // 6. Services page alternating image & text panels
+    mark(document.querySelector(".elementor-12 .elementor-element-0c0d735"), "clip-up", 0);
+    mark(document.querySelector(".elementor-12 .elementor-element-39b98b7"), "slide-right", 100);
+    mark(document.querySelector(".elementor-12 .elementor-element-a887049"), "slide-left", 100);
+    mark(document.querySelector(".elementor-12 .elementor-element-2cd9bd6"), "clip-up", 0);
+    mark(document.querySelector(".elementor-12 .elementor-element-a4775b7"), "clip-up", 0);
+    mark(document.querySelector(".elementor-12 .elementor-element-2623162"), "slide-right", 100);
+    mark(document.querySelector(".elementor-12 .elementor-element-b4498cf"), "slide-left", 100);
+    mark(document.querySelector(".elementor-12 .elementor-element-30931a8"), "clip-up", 0);
+
+    // 7. CTA band & general subpage parent sections / portfolio images
     mark(document.querySelector(".elementor-element-41393b2"), "fade-up", 0);
-    var subSections = document.querySelectorAll(".elementor:not(.elementor-location-header):not(.elementor-location-footer) > .e-con.e-parent:not(.elementor-element-ceedf8e):not(.elementor-element-7d7b989):not(.elementor-element-d564940):not(.elementor-element-83680e0):not(.elementor-element-df02a04):not(.elementor-element-019d8cc):not(.elementor-element-586ab0f):not(.elementor-element-41393b2)");
+    var subSections = document.querySelectorAll(".elementor:not(.elementor-location-header):not(.elementor-location-footer) > .e-con.e-parent:not(.elementor-element-ceedf8e):not(.elementor-element-7d7b989):not(.elementor-element-d564940):not(.elementor-element-83680e0):not(.elementor-element-df02a04):not(.elementor-element-019d8cc):not(.elementor-element-586ab0f):not(.elementor-element-41393b2):not(.elementor-element-789866e)");
     for (var i = 0; i < subSections.length; i++) {
       mark(subSections[i], i % 2 === 0 ? "fade-up" : "blur-up", 0);
     }
@@ -355,6 +365,48 @@
     }
   }
 
+  function initSubpageHeroTextAnimations() {
+    var selectors = [
+      ".elementor-10 .elementor-element.elementor-element-455e4ed .elementor-heading-title",
+      ".elementor-12 .elementor-element.elementor-element-46b2119 .elementor-heading-title",
+      ".elementor-13 .elementor-element.elementor-element-b0ec6d7 .elementor-heading-title",
+      ".elementor-14 .elementor-element.elementor-element-d9b465d .elementor-heading-title"
+    ];
+    for (var s = 0; s < selectors.length; s++) {
+      var heading = document.querySelector(selectors[s]);
+      if (!heading || heading.getAttribute("data-ct-split") === "1") {
+        continue;
+      }
+      var text = (heading.textContent || "").trim();
+      if (!text) {
+        continue;
+      }
+      heading.setAttribute("data-ct-split", "1");
+      heading.setAttribute("aria-label", text);
+      heading.textContent = "";
+
+      var words = text.split(/\s+/);
+      var charIdx = 0;
+      for (var w = 0; w < words.length; w++) {
+        var wordWrap = document.createElement("span");
+        wordWrap.className = "ct-hero-word";
+        wordWrap.setAttribute("aria-hidden", "true");
+        var chars = Array.from(words[w]);
+        for (var c = 0; c < chars.length; c++) {
+          var ch = document.createElement("span");
+          ch.className = "ct-hero-char";
+          ch.textContent = chars[c];
+          ch.style.setProperty("--char-index", String(charIdx++));
+          wordWrap.appendChild(ch);
+        }
+        heading.appendChild(wordWrap);
+        if (w < words.length - 1) {
+          heading.appendChild(document.createTextNode(" "));
+        }
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initStaticI18n();
     lazyloadRunObserver();
@@ -362,6 +414,7 @@
     initProjectTabs();
     initCopyrightYear();
     initHeroSlideEffects();
+    initSubpageHeroTextAnimations();
     initScrollEffects();
   });
   document.addEventListener("elementor/lazyload/observe", lazyloadRunObserver);

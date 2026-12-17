@@ -623,6 +623,14 @@ body.postid-748 .elementor-400 .elementor-element.elementor-element-2dbb001f:not
 .elementor-7 .elementor-element.elementor-element-3df0de5 .elementor-button {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
+.elementor-7 .elementor-element.elementor-element-019d8cc {
+  --padding-bottom: 80px;
+}
+@media (max-width: 767px) {
+  .elementor-7 .elementor-element.elementor-element-019d8cc {
+    --padding-bottom: 60px;
+  }
+}
 .elementor-7 .elementor-element.elementor-element-3df0de5 .elementor-button:hover {
   background-color: #151515;
   color: #ffffff;
@@ -990,6 +998,86 @@ body.home .contrati-team-header {
     padding: 9px 20px;
     font-size: 12px;
   }
+}
+
+/* Subpage Hero Text Entrance Animations (About Us, Services, Projects, Contact Us) */
+.elementor-10 .elementor-element.elementor-element-455e4ed .ct-hero-word,
+.elementor-12 .elementor-element.elementor-element-46b2119 .ct-hero-word,
+.elementor-13 .elementor-element.elementor-element-b0ec6d7 .ct-hero-word,
+.elementor-14 .elementor-element.elementor-element-d9b465d .ct-hero-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.elementor-10 .elementor-element.elementor-element-455e4ed .ct-hero-char,
+.elementor-12 .elementor-element.elementor-element-46b2119 .ct-hero-char,
+.elementor-13 .elementor-element.elementor-element-b0ec6d7 .ct-hero-char,
+.elementor-14 .elementor-element.elementor-element-d9b465d .ct-hero-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(24px);
+  will-change: transform, opacity, filter;
+  animation: ctHeroCharReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.12s + var(--char-index, 0) * 0.026s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .elementor-10 .elementor-element.elementor-element-455e4ed .ct-hero-char,
+  .elementor-12 .elementor-element.elementor-element-46b2119 .ct-hero-char,
+  .elementor-13 .elementor-element.elementor-element-b0ec6d7 .ct-hero-char,
+  .elementor-14 .elementor-element.elementor-element-d9b465d .ct-hero-char {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* Services Page Image Panel Effects */
+.elementor-12 #design,
+.elementor-12 #development,
+.elementor-12 #strategic-concepts,
+.elementor-12 #container-architecture {
+  overflow: hidden;
+}
+.elementor-12 .elementor-element-39b98b7,
+.elementor-12 .elementor-element-a887049,
+.elementor-12 .elementor-element-2623162,
+.elementor-12 .elementor-element-b4498cf {
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+}
+.elementor-12 .elementor-element-0c0d735,
+.elementor-12 .elementor-element-2cd9bd6,
+.elementor-12 .elementor-element-a4775b7,
+.elementor-12 .elementor-element-30931a8 {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease, opacity 0.8s ease, clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.elementor-12 .elementor-element-0c0d735::after,
+.elementor-12 .elementor-element-2cd9bd6::after,
+.elementor-12 .elementor-element-a4775b7::after,
+.elementor-12 .elementor-element-30931a8::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(21, 21, 21, 0.14) 0%, rgba(251, 28, 134, 0.08) 100%);
+  opacity: 0.35;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.elementor-12 #design:hover .elementor-element-0c0d735.is-revealed,
+.elementor-12 #development:hover .elementor-element-2cd9bd6.is-revealed,
+.elementor-12 #strategic-concepts:hover .elementor-element-a4775b7.is-revealed,
+.elementor-12 #container-architecture:hover .elementor-element-30931a8.is-revealed {
+  transform: scale(1.04);
+}
+.elementor-12 #design:hover .elementor-element-0c0d735::after,
+.elementor-12 #development:hover .elementor-element-2cd9bd6::after,
+.elementor-12 #strategic-concepts:hover .elementor-element-a4775b7::after,
+.elementor-12 #container-architecture:hover .elementor-element-30931a8::after {
+  opacity: 0;
 }
 
 /* Sitewide Varied Scroll-Reveal Effects */
